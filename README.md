@@ -41,6 +41,12 @@ Stopping the node over RPC restarts it with the current settings, which is how a
 
 The node starts with no wallet. One created with `createwallet` and `load_on_startup` is loaded at every start and stakes while it is loaded and, if encrypted, unlocked (`walletpassphrase <passphrase> 100000000 true` unlocks it for staking only, until the node stops). Wallets live in the data directory, so a backup of the volume keeps them.
 
+## Peers
+
+The container sets `blockunknownservices=1`, so the node drops peers, and gossiped addresses, that advertise the reserved service bits 24-31. Nodes of the separate Blackcoin 30.x chain set one of those bits and no Blackcoin More release does. `blockunknownservices=0` in `user.conf` turns it off.
+
+## The dev fund
+
 By its own default Blackcoin More gives 20% of each stake reward to the Blackcoin development fund; `donatetodevfund=0` in the settings keeps the whole reward.
 
 ## Licence

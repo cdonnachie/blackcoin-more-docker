@@ -81,6 +81,9 @@ umask 077
     echo "# --- Defaults user.conf can override ---"
     echo "rpcthreads=16"
     echo "rpcworkqueue=64"
+    # Drop peers and gossiped addresses with service bits 24-31, which the separate Blackcoin
+    # 30.x chain's nodes advertise and no Blackcoin More release sets
+    echo "blockunknownservices=1"
 } > "${conf}"
 }
 
