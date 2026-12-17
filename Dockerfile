@@ -8,8 +8,6 @@
 # which is far faster than building arm64 under emulation.
 #
 #   docker buildx build --platform linux/amd64,linux/arm64 .
-#
-# BLK_REF may also be a branch, to try a release before it is tagged; BLK_COMMIT still pins it.
 
 ARG BUILD_IMAGE=debian:bookworm
 ARG RUNTIME_IMAGE=debian:bookworm-slim

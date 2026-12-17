@@ -6,7 +6,7 @@
 
 Blackcoin More 28 is Bitcoin Core 28 underneath. The build stage is Debian bookworm, using the source's own `depends` tree (which needs cmake for libevent). It runs on the build machine and cross-compiles for the target, which is much faster than building arm64 under emulation. The runtime image is Debian bookworm-slim with `tini`. The node is built with its wallet, so it can stake, and without the GUI, UPnP, NAT-PMP and ZeroMQ.
 
-The tag is checked out and its commit compared with `BLK_COMMIT`, so a moved tag fails the build instead of producing a different node. `BLK_REF` can also name a branch, to try a release before it is tagged.
+The release tag is checked out and its commit compared with `BLK_COMMIT`, so a moved tag fails the build instead of producing a different node.
 
 ```sh
 docker buildx build --platform linux/amd64,linux/arm64 -t blackcoin-more:28.4.1 .
